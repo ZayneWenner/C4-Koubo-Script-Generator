@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《认知觉醒》元认知 · 口播分镜脚本（Demo）</title>
+<style>
+  :root{
+    --bg:#fbfaff; --card:#ffffff; --ink:#2c2740; --muted:#6e6885;
+    --purple:#7c5cff; --purple-soft:#efeaff; --pink:#ff8fb3; --pink-soft:#ffe6ef;
+    --line:#ece8f7; --hi:#fff3d6;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.6;padding:28px 16px;}
+  .wrap{max-width:820px;margin:0 auto;}
+  .head{background:linear-gradient(120deg,var(--purple-soft),var(--pink-soft));
+    border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-bottom:18px;}
+  .head h1{margin:0 0 6px;font-size:23px;color:var(--purple);}
+  .meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted);}
+  .meta span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:18px 20px;margin-bottom:16px;}
+  .card h2{margin:0 0 12px;font-size:16px;color:var(--purple);
+    display:flex;align-items:center;gap:8px;}
+  .card h2:before{content:"";width:8px;height:18px;border-radius:4px;
+    background:linear-gradient(var(--purple),var(--pink));}
+  .hook{background:var(--hi);border-left:5px solid var(--pink);border-radius:10px;
+    padding:14px 16px;font-size:17px;font-weight:600;color:#7a5a00;}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  th,td{border:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;}
+  th{background:var(--purple-soft);color:var(--purple);font-weight:600;}
+  td.n{text-align:center;color:var(--pink);font-weight:700;white-space:nowrap;}
+  td.t{text-align:center;white-space:nowrap;color:var(--muted);}
+  ul{margin:6px 0;padding-left:20px;}
+  li{margin:4px 0;}
+  .row{display:flex;gap:16px;flex-wrap:wrap;}
+  .row > div{flex:1;min-width:240px;}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{background:var(--purple-soft);color:var(--purple);border-radius:999px;
+    padding:5px 13px;font-size:13px;border:1px solid #ddd2ff;}
+  .tag.uni{background:#edeaff;}
+  .tag.precise{background:var(--pink-soft);color:#c64b78;border-color:#ffd3e2;}
+  .tag.emo{background:#fff3d6;color:#8a6a00;border-color:#ffe7a8;}
+  .q{background:var(--pink-soft);border-radius:10px;padding:12px 14px;color:#c64b78;font-weight:600;}
+  .foot{text-align:center;color:var(--muted);font-size:12px;margin-top:8px;}
+  @media print{body{background:#fff;padding:0;} .card,.head{break-inside:avoid;box-shadow:none;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="head">
+    <h1>《认知觉醒》里最狠的一句话，救了我这个总内耗的人</h1>
+    <div class="meta">
+      <span>⏱ 总时长：约 1:42</span>
+      <span>📚 主题：《认知觉醒》· 元认知</span>
+      <span>🎯 受众：刚做知识博主的新手</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>黄金 3 秒开头</h2>
+    <div class="hook">你有没有过这种感觉——明明没干活，却累得像打了一天仗？</div>
+  </div>
+
+  <div class="card">
+    <h2>逐镜分镜表</h2>
+    <table>
+      <thead>
+        <tr><th style="width:42px;">镜</th><th>画面</th><th>口播词</th><th>字幕</th><th style="width:58px;">时长</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="n">1</td>
+          <td>对着镜头有点累地笑一下，肩膀松垮</td>
+          <td>你有没有过这种感觉——明明没干活，却累得像打了一天仗？</td>
+          <td>明明没干活，却累得像打了一天仗？</td>
+          <td class="t">0:08</td>
+        </tr>
+        <tr>
+          <td class="n">2</td>
+          <td>手举《认知觉醒》封面，靠近镜头</td>
+          <td>我最近读《认知觉醒》有个发现，挺想跟你分享。</td>
+          <td>读《认知觉醒》的一个发现</td>
+          <td class="t">0:06</td>
+        </tr>
+        <tr>
+          <td class="n">3</td>
+          <td>手指自己太阳穴，眼神往上一点</td>
+          <td>书里有个词叫元认知——简单说，就是你能把自己，当成一个对象来观察。</td>
+          <td>元认知 = 把自己当对象观察</td>
+          <td class="t">0:20</td>
+        </tr>
+        <tr>
+          <td class="n">4</td>
+          <td>低头刷手机又抬头，做个"断开"的手势</td>
+          <td>为什么它破内耗？因为内耗是你在里面打转。你一跳出来看，就像平台算法——它更愿意推完播高的内容，你对自己也是，看清了就不慌了。</td>
+          <td>跳出来看，内耗就松了</td>
+          <td class="t">0:32</td>
+        </tr>
+        <tr>
+          <td class="n">5</td>
+          <td>闭眼深呼吸，再睁眼看镜头</td>
+          <td>我每天就花3分钟：问自己"我现在在想什么"。练多了，内耗刚冒头，我就看见了。</td>
+          <td>每天3分钟：我现在在想什么？</td>
+          <td class="t">0:24</td>
+        </tr>
+        <tr>
+          <td class="n">6</td>
+          <td>凑近镜头，温和笑</td>
+          <td>你今天有没有试着"跳出来"看过自己一次？评论区聊聊呗。</td>
+          <td>你今天跳出来看过自己吗？</td>
+          <td class="t">0:12</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size:12px;color:var(--muted);margin:10px 0 0;">分镜时长合计 ≈ 1:42（＜ 总时长 2:00，留停顿/转场余量）✅ 已通过 R5 时长校验</p>
+  </div>
+
+  <div class="row">
+    <div class="card">
+      <h2>拍摄清单</h2>
+      <ul>
+        <li>📱 手机 + 自然光（窗边白天最佳）</li>
+        <li>🎤 百来块领麦 / 耳机麦</li>
+        <li>📐 手机架稳，镜头齐眼</li>
+        <li>📝 提词器字最大，看镜头正下方</li>
+        <li>🎬 每条拍 3 遍取最好，别求完美</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>发布建议</h2>
+      <ul>
+        <li>🕒 时间：午 12–1 或 晚 9–11</li>
+        <li>🖼 封面：大字「别再内耗」≤3 字</li>
+        <li>📝 标题：含数字/人群，如《认知觉醒》里这1招，专治新手内耗</li>
+      </ul>
+      <div class="q">💬 评论区互动问题：你今天有没有试着"跳出来"看过自己一次？评论区聊聊呗</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>推荐话题标签（≤6 个）</h2>
+    <div class="tags">
+      <span class="tag uni">#干货分享</span>
+      <span class="tag uni">#自我提升</span>
+      <span class="tag uni">#认知</span>
+      <span class="tag precise">#认知觉醒</span>
+      <span class="tag precise">#读书笔记</span>
+      <span class="tag emo">#清醒地活着</span>
+    </div>
+  </div>
+
+  <div class="foot">由 koubo-script-generator 生成 · 单文件分镜 · 可直接打印拍摄 ｜ 本文件即 C4 Demo 样例（输入：《认知觉醒》+元认知+新手+2:00）</div>
+</div>
+</body>
+</html>

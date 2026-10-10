@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>口播脚本生成器 · 使用反馈表（贾静文 C4）</title>
+<style>
+  :root{
+    --bg:#fbfaff; --card:#ffffff; --ink:#2c2740; --muted:#6e6885;
+    --purple:#7c5cff; --purple-soft:#efeaff; --pink:#ff8fb3; --pink-soft:#ffe6ef;
+    --line:#ece8f7; --hi:#fff3d6;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.6;padding:26px 14px;}
+  .wrap{max-width:860px;margin:0 auto;}
+  .head{background:linear-gradient(120deg,var(--purple-soft),var(--pink-soft));
+    border:1px solid var(--line);border-radius:18px;padding:20px 24px;margin-bottom:16px;}
+  .head h1{margin:0 0 6px;font-size:21px;color:var(--purple);}
+  .head p{margin:0;font-size:13.5px;color:var(--muted);}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:18px 20px;margin-bottom:16px;}
+  .card h2{margin:0 0 14px;font-size:16px;color:var(--purple);
+    display:flex;align-items:center;gap:8px;}
+  .card h2:before{content:"";width:8px;height:18px;border-radius:4px;
+    background:linear-gradient(var(--purple),var(--pink));}
+  label{display:block;font-size:13.5px;font-weight:600;margin:12px 0 5px;}
+  label .req{color:var(--pink);}
+  input[type=text],input[type=date],select,textarea{
+    width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;
+    font-size:14px;font-family:inherit;background:#fdfcff;color:var(--ink);}
+  textarea{resize:vertical;min-height:62px;}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--purple-soft);border-color:var(--purple);}
+  .row{display:flex;gap:14px;flex-wrap:wrap;}
+  .row > div{flex:1;min-width:210px;}
+  .stars{display:flex;gap:7px;}
+  .stars button{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);
+    background:#fdfcff;font-size:16px;cursor:pointer;color:var(--muted);}
+  .stars button.on{background:var(--purple);color:#fff;border-color:var(--purple);}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;}
+  .btn{border:none;border-radius:10px;padding:10px 18px;font-size:14px;cursor:pointer;
+    font-family:inherit;font-weight:600;}
+  .btn.primary{background:linear-gradient(120deg,var(--purple),var(--pink));color:#fff;}
+  .btn.ghost{background:var(--purple-soft);color:var(--purple);border:1px solid #ddd2ff;}
+  .btn.warn{background:#fff0f4;color:#c64b78;border:1px solid #ffd3e2;}
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  th,td{border:1px solid var(--line);padding:8px 9px;vertical-align:top;text-align:left;}
+  th{background:var(--purple-soft);color:var(--purple);font-weight:600;white-space:nowrap;}
+  .empty{color:var(--muted);font-size:13.5px;padding:14px 0;}
+  .stat{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px;}
+  .stat div{background:var(--purple-soft);border:1px solid #ddd2ff;border-radius:12px;
+    padding:10px 16px;color:var(--purple);font-size:13px;}
+  .stat div b{font-size:19px;display:block;}
+  .stat div.pk{background:var(--pink-soft);color:#c64b78;border-color:#ffd3e2;}
+  .tip{background:var(--hi);border-left:5px solid var(--pink);border-radius:10px;
+    padding:11px 14px;font-size:13.5px;color:#7a5a00;margin-bottom:14px;}
+  .foot{text-align:center;color:var(--muted);font-size:12px;margin-top:10px;}
+  @media print{
+    body{background:#fff;padding:0;}
+    .btns,.card form,.tip{display:none;}
+    .card,.head{break-inside:avoid;box-shadow:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="head">
+    <h1>口播脚本生成器 · 使用反馈表</h1>
+    <p>技能：koubo-script-generator ｜ 提交人：贾静文 ｜ C4 技能分享与传播 ｜ v1.0</p>
+  </div>
+
+  <div class="card">
+    <h2>填写一条反馈（30 秒）</h2>
+    <div class="tip">填完点「保存这条」，可以多人轮流填，会自动累计。全部填完点「导出 CSV」把文件发给我就行 🙏</div>
+    <form id="f" onsubmit="return false;">
+      <div class="row">
+        <div>
+          <label>你的昵称 <span class="req">*</span></label>
+          <input type="text" id="nick" placeholder="如：小林" required>
+        </div>
+        <div>
+          <label>使用日期 <span class="req">*</span></label>
+          <input type="date" id="date" required>
+        </div>
+      </div>
+
+      <label>你用的书名 / 主题 <span class="req">*</span></label>
+      <input type="text" id="topic" placeholder="如：《认知觉醒》· 元认知" required>
+
+      <div class="row">
+        <div>
+          <label>你用的哪种方式</label>
+          <select id="way">
+            <option>免安装提示词（复制粘贴）</option>
+            <option>装了 .skill 技能包</option>
+            <option>看了 demo 自己照着写</option>
+          </select>
+        </div>
+        <div>
+          <label>生成的脚本打几分 <span class="req">*</span></label>
+          <div class="stars" id="stars">
+            <button type="button" data-v="1">1</button>
+            <button type="button" data-v="2">2</button>
+            <button type="button" data-v="3">3</button>
+            <button type="button" data-v="4">4</button>
+            <button type="button" data-v="5">5</button>
+          </div>
+        </div>
+      </div>
+
+      <label>有没有真的拍出来？<span class="req">*</span>（这一栏对我最重要）</label>
+      <select id="shot" required>
+        <option>还没拍，先试试生成</option>
+        <option>准备拍</option>
+        <option>已经拍了，还没发</option>
+        <option>已经拍了并发了</option>
+      </select>
+
+      <label>卡在哪一步？（没卡就写"没卡"）</label>
+      <input type="text" id="block" placeholder="如：不知道触动点写什么 / HTML 打开是乱码 / 时长对不上">
+
+      <label>最想让我改的一点</label>
+      <textarea id="wish" placeholder="如：钩子太温柔了不够抓人 / 想要更犀利的风格选项 / 标签想自己定"></textarea>
+
+      <div class="btns">
+        <button class="btn primary" onclick="save()">保存这条</button>
+        <button class="btn ghost" onclick="clearForm()">清空重填</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>已收集的反馈</h2>
+    <div class="stat" id="stat"></div>
+    <div id="list"></div>
+    <div class="btns">
+      <button class="btn primary" onclick="exportCSV()">导出 CSV（发给我）</button>
+      <button class="btn ghost" onclick="window.print()">打印 / 存 PDF</button>
+      <button class="btn warn" onclick="clearAll()">清空全部记录</button>
+    </div>
+  </div>
+
+  <div class="foot">
+    贾静文 C4 · koubo-script-generator v1.0 ｜ 记录存在你这台电脑的浏览器里，不会上传
+  </div>
+
+</div>
+
+<script>
+var KEY = 'koubo_feedback_v1';
+var score = 0;
+
+function load(){
+  try { return JSON.parse(localStorage.getItem(KEY) || '[]'); }
+  catch(e){ return []; }
+}
+function save_data(d){ localStorage.setItem(KEY, JSON.stringify(d)); }
+
+function esc(s){ return String(s||'').replace(/[&<>"]/g, function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+function render(){
+  var d = load();
+  var used = d.length, shot = 0, sum = 0;
+  d.forEach(function(r){
+    if (r.shot && r.shot.indexOf('已经拍了') === 0) shot++;
+    sum += Number(r.score || 0);
+  });
+  var avg = used ? (sum / used).toFixed(1) : '-';
+  document.getElementById('stat').innerHTML =
+    '<div>实际使用人数<b>' + used + '</b></div>' +
+    '<div class="pk">真拍出来<b>' + shot + '</b></div>' +
+    '<div>平均打分<b>' + avg + '</b></div>';
+
+  var h = '';
+  if (!d.length){
+    h = '<div class="empty">还没有记录。填一条试试 👆</div>';
+  } else {
+    h = '<table><tr><th>#</th><th>昵称</th><th>日期</th><th>书名/主题</th><th>方式</th><th>分</th><th>拍了吗</th><th>卡点</th><th>想改什么</th></tr>';
+    d.forEach(function(r, i){
+      h += '<tr><td>' + (i+1) + '</td><td>' + esc(r.nick) + '</td><td>' + esc(r.date) +
+           '</td><td>' + esc(r.topic) + '</td><td>' + esc(r.way) + '</td><td>' + esc(r.score) +
+           '</td><td>' + esc(r.shot) + '</td><td>' + esc(r.block) + '</td><td>' + esc(r.wish) + '</td></tr>';
+    });
+    h += '</table>';
+  }
+  document.getElementById('list').innerHTML = h;
+}
+
+function save(){
+  var nick = document.getElementById('nick').value.trim();
+  var topic = document.getElementById('topic').value.trim();
+  var date = document.getElementById('date').value;
+  if (!nick || !topic || !date){ alert('昵称、日期、书名/主题三样必填～'); return; }
+  if (!score){ alert('给个分呗（1–5）'); return; }
+  var d = load();
+  d.push({
+    nick: nick, date: date, topic: topic,
+    way: document.getElementById('way').value,
+    score: score,
+    shot: document.getElementById('shot').value,
+    block: document.getElementById('block').value.trim(),
+    wish: document.getElementById('wish').value.trim()
+  });
+  save_data(d);
+  score = 0;
+  document.getElementById('f').reset();
+  document.querySelectorAll('#stars button').forEach(function(b){ b.classList.remove('on'); });
+  var t = new Date();
+  document.getElementById('date').value = t.getFullYear() + '-' +
+    String(t.getMonth()+1).padStart(2,'0') + '-' + String(t.getDate()).padStart(2,'0');
+  render();
+  alert('已保存 ✅ 下一位可以继续填');
+}
+
+function clearForm(){
+  score = 0;
+  document.getElementById('f').reset();
+  document.querySelectorAll('#stars button').forEach(function(b){ b.classList.remove('on'); });
+}
+
+function clearAll(){
+  if (confirm('确定清空全部反馈记录？这个操作不能撤销。建议先导出 CSV。')){
+    localStorage.removeItem(KEY); render();
+  }
+}
+
+function exportCSV(){
+  var d = load();
+  if (!d.length){ alert('还没有记录可导出'); return; }
+  var head = ['昵称','日期','书名/主题','使用方式','打分','是否拍出来','卡点','最想改的一点'];
+  var rows = d.map(function(r){
+    return [r.nick, r.date, r.topic, r.way, r.score, r.shot, r.block, r.wish]
+      .map(function(v){ return '"' + String(v||'').replace(/"/g,'""') + '"'; }).join(',');
+  });
+  var csv = '\ufeff' + head.join(',') + '\n' + rows.join('\n');
+  var blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '贾静文_C4_使用反馈记录.csv';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+}
+
+document.querySelectorAll('#stars button').forEach(function(b){
+  b.onclick = function(){
+    score = Number(b.dataset.v);
+    document.querySelectorAll('#stars button').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on');
+  };
+});
+
+var t = new Date();
+document.getElementById('date').value = t.getFullYear() + '-' +
+  String(t.getMonth()+1).padStart(2,'0') + '-' + String(t.getDate()).padStart(2,'0');
+render();
+</script>
+</body>
+</html>
